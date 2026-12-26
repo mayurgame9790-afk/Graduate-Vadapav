@@ -1,0 +1,57 @@
+import { ArrowUpRight, Star } from "lucide-react";
+import { site } from "@/content/site";
+import { CtaLink } from "./CtaLink";
+import { Reveal } from "./Reveal";
+
+function Stars({ value, outOf }: { value: number; outOf: number }) {
+  const percent = (value / outOf) * 100;
+  const row = Array.from({ length: outOf }, (_, i) => <Star key={i} className="size-7 shrink-0 sm:size-8" />);
+  return (
+    <span className="relative inline-flex" role="img" aria-label={`${value} out of ${outOf} stars`}>
+      <span className="flex gap-1 text-paper-foreground/20 [&_svg]:fill-current">{row}</span>
+      <span
+        className="absolute inset-y-0 left-0 flex gap-1 overflow-hidden text-gold-deep [&_svg]:fill-current"
+        style={{ width: `${percent}%` }}
+      >
+        {row}
+      </span>
+    </span>
+  );
+}
+
+export function Reviews() {
+  const { value, outOf, count } = site.rating;
+  return (
+    <section id="reviews" className="bg-paper text-paper-foreground">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <Reveal className="grid gap-10 rounded-[2rem] border border-paper-border p-8 sm:p-14 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-20">
+          <div className="text-center lg:text-left">
+            <p className="text-xs font-extrabold uppercase tracking-[0.28em] text-gold-deep">
+              Google rating
+            </p>
+            <p className="font-display mt-4 text-[clamp(6rem,22vw,11rem)] leading-[0.85]">
+              {value}
+              <span className="text-[0.35em] text-paper-muted"> / {outOf}</span>
+            </p>
+            <div className="mt-5">
+              <Stars value={value} outOf={outOf} />
+            </div>
+          </div>
+
+          <div className="text-center lg:text-left">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl">
+              Rated by {count} customers on Google.
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-paper-muted sm:text-lg lg:mx-0 mx-auto">
+              Read what people say in their own words on Google, or share your own visit.
+            </p>
+            <CtaLink href={site.reviewsHref} external variant="dark" className="mt-8">
+              See reviews on Google
+              <ArrowUpRight aria-hidden />
+            </CtaLink>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

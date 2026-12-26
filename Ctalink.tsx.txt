@@ -1,0 +1,39 @@
+import { cva, type VariantProps } from "class-variance-authority";
+import type { AnchorHTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
+
+const ctaVariants = cva(
+  "group inline-flex items-center justify-center gap-2 rounded-full font-bold tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        gold: "bg-gradient-gold text-primary-foreground shadow-gold hover:-translate-y-0.5 hover:brightness-105",
+        outline:
+          "border border-foreground/30 text-foreground hover:-translate-y-0.5 hover:border-primary hover:text-primary",
+        dark: "bg-paper-foreground text-paper hover:-translate-y-0.5 hover:bg-paper-foreground/85",
+        paperOutline:
+          "border border-paper-foreground/25 text-paper-foreground hover:-translate-y-0.5 hover:border-paper-foreground",
+      },
+      size: {
+        md: "h-11 px-5 text-sm",
+        lg: "h-13 px-7 text-sm sm:text-base",
+      },
+    },
+    defaultVariants: { variant: "gold", size: "lg" },
+  },
+);
+
+type Props = AnchorHTMLAttributes<HTMLAnchorElement> &
+  VariantProps<typeof ctaVariants> & { external?: boolean };
+
+export function CtaLink({ className, variant, size, external, children, ...props }: Props) {
+  return (
+    <a
+      className={cn(ctaVariants({ variant, size }), className)}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...props}
+    >
+      {children}
+    </a>
+  );
+}

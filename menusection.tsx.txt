@@ -1,0 +1,99 @@
+import { useState } from "react";
+import { Info } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { menuCategories } from "@/content/site";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+export function MenuSection() {
+  const [activeId, setActiveId] = useState(menuCategories[0]?.id ?? "");
+  const active = menuCategories.find((c) => c.id === activeId) ?? menuCategories[0];
+
+  return (
+    <section id="menu" className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-10 size-[32rem] rounded-full bg-primary/10 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Our menu"
+            title="Made fresh. Priced fair."
+            intro="A first look at how the menu will be laid out."
+          />
+          <p className="flex max-w-sm items-start gap-3 rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm leading-relaxed text-foreground/90">
+            <Info className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            Sample layout only. The real dishes, categories and prices will be added once the menu
+            is supplied.
+          </p>
+        </div>
+
+        <div role="tablist" aria-label="Menu categories" className="mt-12 flex flex-wrap gap-2.5">
+          {menuCategories.map((category) => {
+            const selected = category.id === active?.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                id={`tab-${category.id}`}
+                aria-selected={selected}
+                aria-controls="menu-panel"
+                onClick={() => setActiveId(category.id)}
+                className={cn(
+                  "h-11 rounded-full px-5 text-sm font-bold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  selected
+                    ? "bg-gradient-gold text-primary-foreground shadow-gold"
+                    : "border border-border text-foreground/85 hover:border-primary hover:text-primary",
+                )}
+              >
+                {category.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {active ? (
+          <div
+            key={active.id}
+            id="menu-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${active.id}`}
+            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {active.items.map((item, i) => (
+              <Reveal key={item.name} delay={i * 90}>
+                <article className="group h-full overflow-hidden rounded-3xl border border-border bg-card transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-card">
+                  <div className="relative aspect-4/3 overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-background/80 px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-widest text-primary backdrop-blur-sm">
+                      Sample
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 p-6">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-2xl">{item.name}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {item.note}
+                      </p>
+                    </div>
+                    <p className="font-display shrink-0 text-2xl text-primary" aria-label="Price to be added">
+                      {item.price}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}

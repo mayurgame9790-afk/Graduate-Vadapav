@@ -1,0 +1,57 @@
+import { Armchair, Flame, Leaf, Wallet } from "lucide-react";
+import { site } from "@/content/site";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+const points = [
+  { icon: Flame, title: "Flavourful varieties", text: "Vada Pav made in a range of varieties, each full of flavour." },
+  { icon: Leaf, title: "Fresh food", text: "Food that is served fresh." },
+  { icon: Wallet, title: "Affordable prices", text: "Prices that stay easy on the pocket." },
+  { icon: Armchair, title: "Pleasant atmosphere", text: "A comfortable, welcoming place to enjoy your food." },
+];
+
+export function About() {
+  return (
+    <section id="about" className="bg-paper text-paper-foreground">
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-20">
+        <Reveal className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div aria-hidden className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl bg-gradient-gold sm:-bottom-6 sm:-right-6" />
+          <img
+            src={site.images.about}
+            alt="A stack of vada pav on a brass tray with chutneys"
+            width={1024}
+            height={1280}
+            loading="lazy"
+            decoding="async"
+            className="relative aspect-4/5 w-full rounded-3xl object-cover shadow-card"
+          />
+        </Reveal>
+
+        <div>
+          <SectionHeading
+            onPaper
+            eyebrow="About us"
+            title="Nashik's home for the love of Vada Pav."
+            intro="Graduate Vadapav on Gangapur Road is a food destination known for its flavourful Vada Pav varieties, fresh food, affordable prices and a pleasant atmosphere."
+          />
+
+          <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            {points.map((point, i) => (
+              <li key={point.title}>
+                <Reveal delay={i * 80} className="flex gap-4">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-paper-foreground text-primary">
+                    <point.icon className="size-5" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-extrabold">{point.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-paper-muted">{point.text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

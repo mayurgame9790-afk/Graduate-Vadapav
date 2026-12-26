@@ -1,0 +1,75 @@
+import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { site } from "@/content/site";
+import { CtaLink } from "./CtaLink";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+export function Location() {
+  return (
+    <section id="location">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div>
+          <SectionHeading
+            eyebrow="Location & contact"
+            title="Find us on Gangapur Road."
+            intro="Opposite KBT Circle, next to Thunder Point."
+          />
+
+          <Reveal className="mt-10 space-y-4">
+            <a
+              href={site.callHref}
+              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60"
+            >
+              <Phone className="size-5 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0">
+                <span className="block text-sm text-muted-foreground">Phone</span>
+                <span className="font-display text-2xl">{site.phoneDisplay}</span>
+              </span>
+            </a>
+          </Reveal>
+
+          <Reveal delay={120} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <CtaLink href={site.callHref}>
+              <Phone aria-hidden />
+              Call Now
+            </CtaLink>
+            <CtaLink href={site.whatsappHref} external variant="outline">
+              <MessageCircle aria-hidden />
+              WhatsApp Enquiry
+            </CtaLink>
+          </Reveal>
+        </div>
+
+        <Reveal className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 text-center shadow-card sm:px-12">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl"
+          />
+          <span className="relative grid size-16 place-items-center rounded-full bg-gradient-gold text-primary-foreground shadow-gold">
+            <MapPin className="size-7" aria-hidden />
+          </span>
+          <h3 className="font-display relative mt-6 text-3xl sm:text-4xl">Come visit us</h3>
+          <a
+            href={site.directionsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative mt-8 inline-flex h-14 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-gradient-gold px-8 text-base font-bold tracking-wide text-primary-foreground shadow-gold transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
+          >
+            <Navigation className="size-4 shrink-0" aria-hidden />
+            Get Directions
+          </a>
+          <address className="relative mt-8 not-italic leading-relaxed">
+            <span className="block font-extrabold">Graduate Vadapav – Gangapur Road</span>
+            <span className="mt-1 block text-muted-foreground">
+              {site.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </span>
+          </address>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

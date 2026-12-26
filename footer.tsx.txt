@@ -1,0 +1,74 @@
+import { Facebook, Instagram, MapPin, Phone } from "lucide-react";
+import { navLinks, site } from "@/content/site";
+import { Wordmark } from "./Header";
+
+const socials = [
+  { label: "Instagram", icon: Instagram },
+  { label: "Facebook", icon: Facebook },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border bg-card/60">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Wordmark />
+          <p className="font-display mt-6 max-w-sm text-3xl text-foreground/90">
+            The taste that brings you back.
+          </p>
+          <ul className="mt-8 flex gap-3" aria-label="Social media">
+            {socials.map((social) => (
+              <li key={social.label}>
+                <span
+                  title={`${social.label} – link to be added`}
+                  className="grid size-11 place-items-center rounded-full border border-border text-muted-foreground"
+                >
+                  <social.icon className="size-5" aria-hidden />
+                  <span className="sr-only">{social.label} – link to be added</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <nav aria-label="Footer">
+          <h2 className="text-xs font-extrabold uppercase tracking-[0.28em] text-primary">Explore</h2>
+          <ul className="mt-5 space-y-3">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="text-foreground/85 transition-colors hover:text-primary">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-xs font-extrabold uppercase tracking-[0.28em] text-primary">Visit</h2>
+          <address className="mt-5 space-y-4 not-italic text-foreground/85">
+            <a
+              href={site.directionsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex gap-3 transition-colors hover:text-primary"
+            >
+              <MapPin className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0">{site.addressLines.join(" ")}</span>
+            </a>
+            <a href={site.callHref} className="flex items-center gap-3 transition-colors hover:text-primary">
+              <Phone className="size-4 shrink-0 text-primary" aria-hidden />
+              {site.phoneDisplay}
+            </a>
+          </address>
+        </div>
+      </div>
+
+      <div className="border-t border-border">
+        <p className="mx-auto max-w-7xl px-5 py-6 text-sm text-muted-foreground sm:px-8">
+          {site.name} · {site.area}. Menu items, prices and photographs shown here are samples.
+        </p>
+      </div>
+    </footer>
+  );
+}
